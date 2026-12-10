@@ -945,7 +945,7 @@
   }
 
   // Attempt to load on start
-  loadAllFromLocalStorage();
+  const hadSavedSchool = loadAllFromLocalStorage();
 
   // ---------- render students panel (left): show flags + editable name (but keep name full) ----------
 
@@ -1606,7 +1606,13 @@
 
   loadConfig();
   applyConfig();
-  renderYears();
+  if (!hadSavedSchool) createDivision("3er año");
+  if (school["3er año"]?.divisions.A) {
+    openDivision("3er año", "A");
+    if (!hadSavedSchool) btnGenerate.click();
+  } else {
+    renderYears();
+  }
   renderLegend();
 
 })();
